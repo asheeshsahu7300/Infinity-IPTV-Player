@@ -15,7 +15,7 @@
 
 <p align="center">
   <a href="https://github.com/asheeshsahu7300/Infinity-IPTV-Player/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v1.0.1-blue.svg?style=for-the-badge" alt="Release v1.0.1" />
+    <img src="https://img.shields.io/badge/Release-v1.0.1-blue.svg?style=for-the-badge" alt="Release v1.0.0" />
   </a>
   <a href="https://play.google.com/store/apps/details?id=com.infinity.iptvplayer">
     <img src="https://img.shields.io/badge/Google%20Play-Live%20Now-brightgreen.svg?style=for-the-badge&logo=google-play&logoColor=white" alt="Google Play Store" />
@@ -27,7 +27,7 @@
 </p>
 
 <p align="center">
-  🚀 <strong>Release 1.0.1 is live! Features merged LG webOS Smart TV compatibility, Android 15 & 16 policy optimizations, and official signed production bundles.</strong>
+  🚀 <strong>Release 1.0.0 is live! Features merged LG webOS Smart TV compatibility, Android 15 & 16 policy optimizations, and official signed production bundles.</strong>
 </p>
 
 <p align="center">
