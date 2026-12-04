@@ -13,6 +13,7 @@ import { StreamManager } from "../src/services/StreamManager";
 import { cacheManager } from "../src/services/cacheManager";
 import { THEME, pw, ph, ps } from "../src/theme/tokens";
 import { TABLET_TILE_MAX_WIDTH, TILE_MAX_WIDTH, isTablet, SIDEBAR_WIDTH, remoteFocusEnabled } from "../src/utils/tabletUtils";
+import { isWebOS } from "../src/utils/tvUtils";
 import {
   isPhone,
   PHONE_GRID_COLUMNS,
@@ -59,8 +60,8 @@ const S = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    paddingHorizontal: 0,
-    height: 64,
+    paddingHorizontal: isWebOS ? 0 : pw(3),
+    height: isWebOS ? 64 : 56,
   },
   headerCenterTitleWrapper: {
     position: "absolute",
@@ -81,13 +82,13 @@ const S = StyleSheet.create({
     alignItems: "center",
   },
   searchBtnWrapper: {
-    borderRadius: 26,
+    borderRadius: isWebOS ? 26 : 24,
     overflow: "hidden",
   },
   searchCircleBtn: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
+    width: isWebOS ? 52 : 44,
+    height: isWebOS ? 52 : 44,
+    borderRadius: isWebOS ? 26 : 22,
     alignItems: "center",
     justifyContent: "center",
     backgroundColor: "#17181c",
@@ -96,24 +97,24 @@ const S = StyleSheet.create({
     overflow: "hidden",
   },
   searchCircleBtnFocused: {
-    borderRadius: 26,
+    borderRadius: isWebOS ? 26 : 22,
     backgroundColor: "#F5F5F5",
     borderColor: "transparent",
     borderWidth: 0,
-    transform: [{ scale: 1.08 }],
+    transform: [{ scale: isWebOS ? 1.08 : 1.12 }],
     overflow: "hidden",
   },
   searchOpenBar: {
     flexDirection: "row",
     alignItems: "center",
     backgroundColor: "#17181c",
-    borderRadius: 27,
-    paddingLeft: 16,
-    paddingRight: 10,
-    height: 54,
-    width: isPhone ? PHONE_SEARCH_BAR_WIDTH : 380,
-    borderWidth: 1.5,
-    borderColor: "rgba(255, 255, 255, 0.2)",
+    borderRadius: isWebOS ? 27 : 22,
+    paddingLeft: isWebOS ? 16 : pw(1.4),
+    paddingRight: isWebOS ? 10 : pw(1.4),
+    height: isWebOS ? 54 : 44,
+    width: isPhone ? PHONE_SEARCH_BAR_WIDTH : isWebOS ? 380 : pw(36),
+    borderWidth: isWebOS ? 1.5 : 0,
+    borderColor: isWebOS ? "rgba(255, 255, 255, 0.2)" : "transparent",
     overflow: "hidden",
   },
   searchInput: {
@@ -742,8 +743,12 @@ export default function LiveTVScreen() {
         )
       : 5;
 
-  const OUTSIDE_H_PAD = isPortrait ? 0 : 36;
-  const OUTSIDE_TOP_PAD = isPortrait ? Math.max(insets.top, 24) + 8 : Math.max(insets.top, 28);
+  const OUTSIDE_H_PAD = isWebOS && !isPortrait ? 36 : 0;
+  const OUTSIDE_TOP_PAD = isPortrait
+    ? Math.max(insets.top, 24) + 8
+    : isWebOS
+      ? Math.max(insets.top, 28)
+      : insets.top;
   const SIDEBAR_WIDTH_VAL = isPortrait ? 0 : SIDEBAR_WIDTH;
   const GRID_H_PADDING = isPortrait ? 16 : pw(1.2) * 2;
   const itemWidth = Math.floor(
@@ -752,7 +757,7 @@ export default function LiveTVScreen() {
 
   const tileWidth = Math.min(itemWidth - 10, TILE_MAX_WIDTH);
 
-  const HEADER_HEIGHT_VAL = 64;
+  const HEADER_HEIGHT_VAL = isWebOS ? 64 : 56;
   const BODY_MARGIN_TOP = 10;
   const GRID_V_PADDING = 16;
   const AVAILABLE_VIEWPORT_HEIGHT =
