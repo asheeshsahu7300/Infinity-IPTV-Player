@@ -14,6 +14,7 @@ import { XtreamApi } from "../src/services/xtreamApi";
 import { cacheManager } from "../src/services/cacheManager";
 import { THEME, pw, ph, ps } from "../src/theme/tokens";
 import { TABLET_TILE_MAX_WIDTH, TILE_MAX_WIDTH, isTablet, SIDEBAR_WIDTH } from "../src/utils/tabletUtils";
+import { isWebOS } from "../src/utils/tvUtils";
 import { isPhone, PHONE_GRID_COLUMNS, PHONE_H_PAD, PHONE_SEARCH_BAR_WIDTH } from "../src/utils/phoneUtils";
 import { CinematicBackground, updateCinematicBackground } from "../src/components/CinematicBackground";
 import { launchExternalPlayer } from "../src/utils/externalPlayer";
@@ -51,8 +52,8 @@ const S = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    paddingHorizontal: 0,
-    height: 64,
+    paddingHorizontal: isWebOS ? 0 : pw(3),
+    height: isWebOS ? 64 : 56,
   },
   headerCenterTitleWrapper: {
     position: "absolute",
@@ -73,13 +74,13 @@ const S = StyleSheet.create({
     alignItems: "center",
   },
   searchBtnWrapper: {
-    borderRadius: 26,
+    borderRadius: isWebOS ? 26 : 24,
     overflow: "hidden",
   },
   searchCircleBtn: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
+    width: isWebOS ? 52 : 44,
+    height: isWebOS ? 52 : 44,
+    borderRadius: isWebOS ? 26 : 22,
     alignItems: "center",
     justifyContent: "center",
     backgroundColor: "#17181c",
@@ -88,24 +89,24 @@ const S = StyleSheet.create({
     overflow: "hidden",
   },
   searchCircleBtnFocused: {
-    borderRadius: 26,
+    borderRadius: isWebOS ? 26 : 22,
     backgroundColor: "#F5F5F5",
     borderColor: "transparent",
     borderWidth: 0,
-    transform: [{ scale: 1.08 }],
+    transform: [{ scale: isWebOS ? 1.08 : 1.12 }],
     overflow: "hidden",
   },
   searchOpenBar: {
     flexDirection: "row",
     alignItems: "center",
     backgroundColor: "#17181c",
-    borderRadius: 27,
-    paddingLeft: 16,
-    paddingRight: 10,
-    height: 54,
-    width: isPhone ? PHONE_SEARCH_BAR_WIDTH : 380,
-    borderWidth: 1.5,
-    borderColor: "rgba(255, 255, 255, 0.2)",
+    borderRadius: isWebOS ? 27 : 22,
+    paddingLeft: isWebOS ? 16 : pw(1.4),
+    paddingRight: isWebOS ? 10 : pw(1.4),
+    height: isWebOS ? 54 : 44,
+    width: isPhone ? PHONE_SEARCH_BAR_WIDTH : isWebOS ? 380 : pw(36),
+    borderWidth: isWebOS ? 1.5 : 0,
+    borderColor: isWebOS ? "rgba(255, 255, 255, 0.2)" : "transparent",
     overflow: "hidden",
   },
   searchInput: {
@@ -139,19 +140,23 @@ const S = StyleSheet.create({
     backgroundColor: "#F5F5F5",
     transform: [{ scale: 1.05 }],
   },
-  body: { flex: 1, flexDirection: "row", marginTop: 4 },
+  body: { flex: 1, flexDirection: "row", marginTop: isWebOS ? 4 : 10 },
   portraitPillsWrapper: {
     paddingVertical: 4,
     marginBottom: 6,
   },
   /** Pills above the grid instead of a sidebar beside it. */
   gridArea: { flex: 1, overflow: "hidden" },
-  list: { paddingHorizontal: 10, paddingTop: 4, paddingBottom: 24 },
+  list: {
+    paddingHorizontal: isWebOS ? 10 : pw(1.2),
+    paddingTop: isWebOS ? 4 : 8,
+    paddingBottom: isWebOS ? 24 : 8,
+  },
   movieRow: { flexDirection: "row", overflow: "visible" },
   movieItemWrapper: {
-    paddingHorizontal: 10,
-    paddingTop: 8,
-    paddingBottom: 8,
+    paddingHorizontal: isWebOS ? 10 : 5,
+    paddingTop: isWebOS ? 8 : 4,
+    paddingBottom: isWebOS ? 8 : 4,
     overflow: "visible",
   },
   movieCardContainer: {
@@ -849,40 +854,51 @@ export default function VODScreen() {
     ? (isPhone ? PHONE_GRID_COLUMNS : 4)
     : isTablet
       ? Math.max(
-          4,
+          isWebOS ? 4 : 5,
           Math.ceil(
-            (SCREEN_WIDTH_VAL - SIDEBAR_WIDTH - 24) / (TABLET_TILE_MAX_WIDTH + 10)
+            (SCREEN_WIDTH_VAL - SIDEBAR_WIDTH - (isWebOS ? 24 : pw(1.2) * 2)) / (TABLET_TILE_MAX_WIDTH + 10)
           )
         )
-      : 6;
+      : isWebOS
+        ? 6
+        : 5;
 
-  const OUTSIDE_H_PAD = isPortrait ? 0 : 36;
-  const OUTSIDE_TOP_PAD = isPortrait ? Math.max(insets.top, 24) + 8 : Math.max(insets.top, 28);
+  const OUTSIDE_H_PAD = isWebOS && !isPortrait ? 36 : 0;
+  const OUTSIDE_TOP_PAD = isPortrait
+    ? Math.max(insets.top, 24) + 8
+    : isWebOS
+      ? Math.max(insets.top, 28)
+      : insets.top;
   const SIDEBAR_WIDTH_VAL = isPortrait ? 0 : SIDEBAR_WIDTH;
-  const GRID_H_PADDING = isPortrait ? 16 : 24;
+  const GRID_H_PADDING = isPortrait ? 16 : isWebOS ? 24 : pw(1.2) * 2;
   const itemWidth = Math.floor(
     (SCREEN_WIDTH_VAL - (OUTSIDE_H_PAD * 2) - SIDEBAR_WIDTH_VAL - GRID_H_PADDING) / numColumns
   );
 
-  const tileWidth = Math.min(itemWidth - 20, TILE_MAX_WIDTH);
+  const tileWidth = Math.min(itemWidth - (isWebOS ? 20 : 10), TILE_MAX_WIDTH);
 
   // Layout metrics
-  const HEADER_HEIGHT_VAL = 64;
-  const BODY_MARGIN_TOP = 6;
-  const GRID_V_PADDING = 12;
+  const HEADER_HEIGHT_VAL = isWebOS ? 64 : 56;
+  const BODY_MARGIN_TOP = isWebOS ? 6 : 10;
+  const GRID_V_PADDING = isWebOS ? 12 : 16;
   const AVAILABLE_VIEWPORT_HEIGHT =
     SCREEN_HEIGHT_VAL - OUTSIDE_TOP_PAD - HEADER_HEIGHT_VAL - BODY_MARGIN_TOP - GRID_V_PADDING;
-  const TITLE_SPACE = 30;
+  const TITLE_SPACE = isWebOS ? 30 : 28;
 
   // 2 full rows visible with titles in landscape without any clipping
   const targetVisibleRows = 2;
   const maxRowSlot = Math.floor(AVAILABLE_VIEWPORT_HEIGHT / targetVisibleRows);
   const posterHeight = isPortrait
     ? Math.floor(tileWidth * 1.5)
-    : Math.min(maxRowSlot - TITLE_SPACE - 16, Math.round(tileWidth * 1.45));
+    : isWebOS
+      ? Math.min(maxRowSlot - TITLE_SPACE - 16, Math.round(tileWidth * 1.45))
+      : Math.min(
+          Math.floor(maxRowSlot - TITLE_SPACE - 8),
+          Math.round(tileWidth * 1.5)
+        );
   const ROW_HEIGHT = isPortrait
     ? posterHeight + TITLE_SPACE + 14
-    : posterHeight + TITLE_SPACE + 16;
+    : posterHeight + TITLE_SPACE + (isWebOS ? 16 : 8);
   /*
    * The body still fills the viewport even when the rows no longer divide it
    * exactly — otherwise shortening the row would reopen the black band at the

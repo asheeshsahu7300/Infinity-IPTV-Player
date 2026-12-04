@@ -17,7 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - R8 ProGuard keep rules for React Native, TurboModules, Expo Modules, AndroidX Media3, Jellyfin FFmpeg decoder, MMKV, and OkHttp.
 
 ### Changed
-- Bumped `versionCode` to 18 and `versionName` to 1.0.1 across Android Gradle, app.json, package.json, and webOS appinfo.json.
+- Bumped `versionCode` to 19 and `versionName` to 1.0.1 across Android Gradle, app.json, package.json, and webOS appinfo.json.
 - Enabled R8 code minification (`minifyEnabled true`) and resource shrinking (`shrinkResources true`) for release builds, exceeding Google Play's 25% obfuscation threshold.
 - Updated status bar and navigation bar styles in `styles.xml` to transparent for Android 15 edge-to-edge compliance.
 - Upgraded display cutout mode from deprecated `SHORT_EDGES` to `LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS` on API 30+.
@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Guarded `pinHandsetToPortrait()` to avoid restricting orientation on large-screen devices, foldables (`swDp >= 600`), and multi-window or split-screen modes.
 
 ### Fixed
+- Restored Android TV / Fire TV grid, sidebar width (`240dp`), category pill sizing, and `2:3` poster/row metrics across Live TV, Movies, and Series while scoping webOS-specific layout overrides to `isWebOS`.
 - Fixed Google Play Console hardware feature restriction by marking `android.hardware.wifi`, `android.hardware.telephony`, `android.hardware.camera`, and `android.hardware.bluetooth` as optional (`required="false"`), enabling full availability on Ethernet-only Android TV boxes, desktop/ChromeOS, and Android XR devices.
 - Overrode hardcoded portrait orientation in ML Kit's `GmsBarcodeScanningDelegateActivity` to resolve Android 16 large-screen orientation warnings.
 - Removed deprecated `window.decorView.systemUiVisibility` flags from `MainActivity.kt`.

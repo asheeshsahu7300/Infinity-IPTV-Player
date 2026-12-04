@@ -3,6 +3,7 @@ import { View, StyleSheet, FlatList, Dimensions, Animated, Platform } from 'reac
 import { pw, ps, THEME } from "../theme/tokens";
 import { Focusable } from "../tv";
 import { remoteFocusEnabled, SIDEBAR_WIDTH } from "../utils/tabletUtils";
+import { isWebOS } from "../utils/tvUtils";
 import { Text } from './Text';
 
 
@@ -40,9 +41,9 @@ const S = StyleSheet.create({
     overflow: "hidden",
   },
   listContent: {
-    paddingHorizontal: 12,
-    paddingTop: 4,
-    paddingBottom: 4,
+    paddingHorizontal: isWebOS ? 12 : pw(1.2),
+    paddingTop: isWebOS ? 4 : 2,
+    paddingBottom: isWebOS ? 4 : 2,
   },
   itemInner: {
     flexDirection: "row",
@@ -240,8 +241,13 @@ export default function CategorySidebar({
    * 853dp tablet (56) fall inside the range untouched; only panels tall enough
    * to inflate the row are affected.
    */
-  const itemTotalHeight = Math.floor(totalHeight / 10);
-  const itemGap = Math.max(6, Math.floor(itemTotalHeight * 0.1));
+  const MIN_ITEM_HEIGHT = 56;
+  const MAX_ITEM_HEIGHT = 88;
+  const itemTotalHeight = Math.min(
+    MAX_ITEM_HEIGHT,
+    Math.max(MIN_ITEM_HEIGHT, Math.floor(totalHeight / 8.3))
+  );
+  const itemGap = Math.max(14, Math.floor(itemTotalHeight * 0.12));
   const pillHeight = itemTotalHeight - itemGap;
 
   const countRef = useRef(categories.length);
